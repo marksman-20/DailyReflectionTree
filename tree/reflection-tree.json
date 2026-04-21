@@ -1,0 +1,238 @@
+{
+  "start_node": "n1_start",
+  "nodes": [
+    {
+      "id": "n1_start",
+      "type": "start",
+      "text": "Good evening. Take a deep breath. Let's look at your day.",
+      "target": "n2_axis1_intro"
+    },
+    {
+      "id": "n2_axis1_intro",
+      "type": "reflection",
+      "text": "We'll start by looking at your sense of agency today—how you navigated the things that happened to you.",
+      "target": "n3_axis1_q1"
+    },
+    {
+      "id": "n3_axis1_q1",
+      "type": "question",
+      "text": "How would you describe the overall rhythm of your day?",
+      "options": [
+        { "text": "I drove the pace and made things happen.", "signal": "axis1_internal", "target": "n4_axis1_q2_active" },
+        { "text": "I reacted to whatever came my way.", "signal": "axis1_external", "target": "n4_axis1_q2_reactive" },
+        { "text": "It was a mix of driving and reacting.", "target": "n4_axis1_q2_mixed" },
+        { "text": "I felt overwhelmed by continuous external demands.", "signal": "axis1_external", "target": "n4_axis1_q2_reactive" }
+      ]
+    },
+    {
+      "id": "n4_axis1_q2_active",
+      "type": "question",
+      "text": "You said: '{n3_axis1_q1.answer}'. Think about one specific moment when you encountered unexpected friction today. How did you respond?",
+      "options": [
+        { "text": "I adjusted my approach and found a workaround.", "signal": "axis1_internal", "target": "n5_axis1_decision" },
+        { "text": "I pushed through by sheer force of will.", "signal": "axis1_internal", "target": "n5_axis1_decision" },
+        { "text": "I got annoyed that the process was broken or someone dropped the ball.", "signal": "axis1_external", "target": "n5_axis1_decision" },
+        { "text": "I asked someone else to clear the path for me.", "signal": "axis1_external", "target": "n5_axis1_decision" }
+      ]
+    },
+    {
+      "id": "n4_axis1_q2_reactive",
+      "type": "question",
+      "text": "You said: '{n3_axis1_q1.answer}'. When the unexpected happened and disrupted your flow, what was your dominant internal narrative?",
+      "options": [
+        { "text": "Why does this keep happening?", "signal": "axis1_external", "target": "n5_axis1_decision" },
+        { "text": "How do I fix this right now?", "signal": "axis1_internal", "target": "n5_axis1_decision" },
+        { "text": "Who is responsible for this mess?", "signal": "axis1_external", "target": "n5_axis1_decision" },
+        { "text": "What's the best next step I can take with what I have?", "signal": "axis1_internal", "target": "n5_axis1_decision" }
+      ]
+    },
+    {
+      "id": "n4_axis1_q2_mixed",
+      "type": "question",
+      "text": "You said: '{n3_axis1_q1.answer}'. What determined whether you were in the driver's seat or just reacting?",
+      "options": [
+        { "text": "The nature of the tasks—some were just out of my hands.", "signal": "axis1_external", "target": "n5_axis1_decision" },
+        { "text": "My level of focus and personal energy.", "signal": "axis1_internal", "target": "n5_axis1_decision" },
+        { "text": "Other people's urgency and interruptions.", "signal": "axis1_external", "target": "n5_axis1_decision" },
+        { "text": "How I chose to prioritize and protect my time.", "signal": "axis1_internal", "target": "n5_axis1_decision" }
+      ]
+    },
+    {
+      "id": "n5_axis1_decision",
+      "type": "decision",
+      "rules": [
+        { "condition": "axis1_internal > axis1_external", "target": "n6_axis1_ref_victor" },
+        { "condition": "default", "target": "n6_axis1_ref_victim" }
+      ]
+    },
+    {
+      "id": "n6_axis1_ref_victor",
+      "type": "reflection",
+      "text": "You see your hand in what happened today. That's agency. Not everything went your way, but you found a way to stay in the driver's seat.",
+      "target": "n7_bridge1"
+    },
+    {
+      "id": "n6_axis1_ref_victim",
+      "type": "reflection",
+      "text": "A tough day pulls attention outward—to what others did, or to broken systems. That's a natural response. But noticing what you couldn't control is the first step to finding where you do have a choice.",
+      "target": "n7_bridge1"
+    },
+    {
+      "id": "n7_bridge1",
+      "type": "bridge",
+      "text": "Now, let's shift from how you handled external events to what you brought to your environment.",
+      "target": "n8_axis2_q1"
+    },
+    {
+      "id": "n8_axis2_q1",
+      "type": "question",
+      "text": "Think about an interaction today where someone asked you for something outside your core responsibilities. What was your immediate internal reaction?",
+      "options": [
+        { "text": "I was happy to help us succeed.", "signal": "axis2_contribution", "target": "n10_axis2_decision1" },
+        { "text": "Why do I always have to pick up the slack?", "signal": "axis2_entitlement", "target": "n10_axis2_decision1" },
+        { "text": "I'll do it, but they owe me one.", "signal": "axis2_entitlement", "target": "n10_axis2_decision1" },
+        { "text": "It was a good opportunity to share knowledge or teach someone.", "signal": "axis2_contribution", "target": "n10_axis2_decision1" },
+        { "text": "Honestly, nobody asked me for anything today.", "target": "n9_axis2_q2_none" }
+      ]
+    },
+    {
+      "id": "n9_axis2_q2_none",
+      "type": "question",
+      "text": "Since nobody pulled you away, did you actively look for a way to make a colleague's day easier?",
+      "options": [
+        { "text": "Yes, I spotted a problem and solved it before it became an issue.", "signal": "axis2_contribution", "target": "n13_axis2_decision2" },
+        { "text": "No, I had my own plate full to bursting and needed my time.", "signal": "axis2_entitlement", "target": "n13_axis2_decision2" },
+        { "text": "I didn't really think to look outside my own tasks.", "signal": "axis2_entitlement", "target": "n13_axis2_decision2" },
+        { "text": "I checked in with people, but everyone was fine.", "signal": "axis2_contribution", "target": "n13_axis2_decision2" }
+      ]
+    },
+    {
+      "id": "n10_axis2_decision1",
+      "type": "decision",
+      "rules": [
+        { "condition": "axis2_contribution > 0", "target": "n11_axis2_q2_contrib" },
+        { "condition": "default", "target": "n12_axis2_q2_entitle" }
+      ]
+    },
+    {
+      "id": "n11_axis2_q2_contrib",
+      "type": "question",
+      "text": "You stepped up to give that extra effort. Where did the energy for that come from?",
+      "options": [
+        { "text": "A genuine desire to see the team win.", "signal": "axis2_contribution", "target": "n13_axis2_decision2" },
+        { "text": "Knowing it's what good employees are supposed to do.", "signal": "axis2_contribution", "target": "n13_axis2_decision2" },
+        { "text": "Hoping that my extra effort gets noticed later.", "signal": "axis2_entitlement", "target": "n13_axis2_decision2" },
+        { "text": "I just enjoy the work itself.", "signal": "axis2_contribution", "target": "n13_axis2_decision2" }
+      ]
+    },
+    {
+      "id": "n12_axis2_q2_entitle",
+      "type": "question",
+      "text": "When you feel like you're carrying an unfair burden, or just trading favors, it drains you. What do you feel you're not getting enough of right now?",
+      "options": [
+        { "text": "Recognition for my hard work or expertise.", "signal": "axis2_entitlement", "target": "n13_axis2_decision2" },
+        { "text": "Support and resources from management.", "signal": "axis2_entitlement", "target": "n13_axis2_decision2" },
+        { "text": "Fair compensation for the actual value I add.", "signal": "axis2_entitlement", "target": "n13_axis2_decision2" },
+        { "text": "I realized I just need to communicate my boundaries clearer rather than feel resentful.", "signal": "axis2_contribution", "target": "n13_axis2_decision2" }
+      ]
+    },
+    {
+      "id": "n13_axis2_decision2",
+      "type": "decision",
+      "rules": [
+        { "condition": "axis2_contribution > axis2_entitlement", "target": "n14_axis2_ref_contrib" },
+        { "condition": "default", "target": "n15_axis2_ref_entitle" }
+      ]
+    },
+    {
+      "id": "n14_axis2_ref_contrib",
+      "type": "reflection",
+      "text": "You approached today focused on what you could give. That organizational citizenship changes the culture around you—it acts like an invisible tailwind for the team.",
+      "target": "n16_bridge2"
+    },
+    {
+      "id": "n15_axis2_ref_entitle",
+      "type": "reflection",
+      "text": "It's easy to focus on what we're owed, especially when we're spent. But spending energy waiting for validation or scorekeeping often gives away our power.",
+      "target": "n16_bridge2"
+    },
+    {
+      "id": "n16_bridge2",
+      "type": "bridge",
+      "text": "We've looked at your sense of agency, and your focus on contribution. Finally, let's explore your radius of concern today.",
+      "target": "n17_axis3_q1"
+    },
+    {
+      "id": "n17_axis3_q1",
+      "type": "question",
+      "text": "When you conquered the most complex or frustrating part of your day, whose outcome were you most concerned about?",
+      "options": [
+        { "text": "My own—I just needed to get the task off my plate.", "signal": "axis3_selfcentric", "target": "n18_axis3_decision1" },
+        { "text": "My manager's—so I wouldn't face negative feedback.", "signal": "axis3_selfcentric", "target": "n18_axis3_decision1" },
+        { "text": "My immediate team's—because their work depends on mine.", "signal": "axis3_altrocentric", "target": "n18_axis3_decision1" },
+        { "text": "The end customer's or user's—to ensure they got value.", "signal": "axis3_altrocentric", "target": "n18_axis3_decision1" }
+      ]
+    },
+    {
+      "id": "n18_axis3_decision1",
+      "type": "decision",
+      "rules": [
+        { "condition": "axis3_altrocentric > 0", "target": "n19_axis3_q2_altro" },
+        { "condition": "default", "target": "n20_axis3_q2_self" }
+      ]
+    },
+    {
+      "id": "n19_axis3_q2_altro",
+      "type": "question",
+      "text": "You naturally widened your lens to include others. How did holding that broader perspective affect you?",
+      "options": [
+        { "text": "It gave me the energy to push through the difficult parts.", "signal": "axis3_altrocentric", "target": "n21_axis3_decision2" },
+        { "text": "It made the right choice obvious, even if harder to execute.", "signal": "axis3_altrocentric", "target": "n21_axis3_decision2" },
+        { "text": "Honestly, it was a heavy pressure to carry others' expectations.", "signal": "axis3_selfcentric", "target": "n21_axis3_decision2" },
+        { "text": "It helped me not take friction personally.", "signal": "axis3_altrocentric", "target": "n21_axis3_decision2" }
+      ]
+    },
+    {
+      "id": "n20_axis3_q2_self",
+      "type": "question",
+      "text": "When the pressure is high, our world naturally shrinks to our own survival. If your scope was narrowed today, what primarily drove that?",
+      "options": [
+        { "text": "I was completely overwhelmed by my own task list.", "signal": "axis3_selfcentric", "target": "n21_axis3_decision2" },
+        { "text": "I felt disconnected from the bigger picture or overarching goals.", "signal": "axis3_selfcentric", "target": "n21_axis3_decision2" },
+        { "text": "I struggle to trust others to do their part.", "signal": "axis3_selfcentric", "target": "n21_axis3_decision2" },
+        { "text": "I realize now I could have zoomed out, but I was just exhausted.", "signal": "axis3_altrocentric", "target": "n21_axis3_decision2" }
+      ]
+    },
+    {
+      "id": "n21_axis3_decision2",
+      "type": "decision",
+      "rules": [
+        { "condition": "axis3_altrocentric > axis3_selfcentric", "target": "n22_axis3_ref_altro" },
+        { "condition": "default", "target": "n23_axis3_ref_self" }
+      ]
+    },
+    {
+      "id": "n22_axis3_ref_altro",
+      "type": "reflection",
+      "text": "By expanding your radius of concern beyond yourself, you transformed personal tasks into shared purpose. That self-transcendence is where deep meaning is consistently found.",
+      "target": "n24_summary"
+    },
+    {
+      "id": "n23_axis3_ref_self",
+      "type": "reflection",
+      "text": "When we operate in self-preservation mode, work feels like a transaction. Widening the lens to include others doesn't ignore your needs—it contextualizes them within a larger purpose.",
+      "target": "n24_summary"
+    },
+    {
+      "id": "n24_summary",
+      "type": "summary",
+      "text": "That concludes our reflection. Let's look at your path.\n\nYou showed {axis1_dominant} locus of control, treating events as things you can influence.\nYou leaned toward {axis2_dominant}, focusing on what you bring to the table.\nAnd you operated with {axis3_dominant} lens, navigating your work accordingly.\nSelf-awareness is the first step to intentional growth.",
+      "target": "n25_end"
+    },
+    {
+      "id": "n25_end",
+      "type": "end",
+      "text": "Rest well. Tomorrow is a new day."
+    }
+  ]
+}
